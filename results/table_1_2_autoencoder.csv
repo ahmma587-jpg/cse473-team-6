@@ -1,0 +1,5 @@
+run_id,latent_dim,denoising,noise_std,epochs,parameters,best_val_mse,final_val_mse,training_time_sec,peak_gpu_memory_mb,chosen
+ae_run1_default_lat128,128,False,0.0,50,2132515,0.010773,0.010803,120.02,211.88,
+ae_run2_lat64,64,False,0.0,50,1608163,0.014598,0.014629,120.47,204.22,
+ae_run3_lat256,256,False,0.0,50,3181219,0.009276,0.009327,124.34,223.44,YES
+ae_run4_denoise_lat128,128,True,0.15,50,2132515,0.010912,0.01101,123.4,217.26,
