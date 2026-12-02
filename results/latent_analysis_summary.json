@@ -1,0 +1,64 @@
+{
+  "latent_dim": 256,
+  "val_samples": 1253,
+  "latent_5nn_same_class_rate": 0.2204,
+  "top_overlapping_pairs": [
+    {
+      "class_a": "0: black grouse",
+      "class_b": "1: wallaby",
+      "cross_class_5nn_edges": 342
+    },
+    {
+      "class_a": "0: black grouse",
+      "class_b": "6: fur coat",
+      "cross_class_5nn_edges": 234
+    },
+    {
+      "class_a": "2: grey whale",
+      "class_b": "7: snowmobile",
+      "cross_class_5nn_edges": 214
+    },
+    {
+      "class_a": "0: black grouse",
+      "class_b": "3: Yorkshire terrier",
+      "cross_class_5nn_edges": 206
+    },
+    {
+      "class_a": "2: grey whale",
+      "class_b": "5: beach wagon",
+      "cross_class_5nn_edges": 193
+    }
+  ],
+  "top_6_varying_dims": [
+    {
+      "dim": 14,
+      "variance": 48.558,
+      "std": 6.9684
+    },
+    {
+      "dim": 157,
+      "variance": 44.2841,
+      "std": 6.6546
+    },
+    {
+      "dim": 50,
+      "variance": 38.4034,
+      "std": 6.197
+    },
+    {
+      "dim": 162,
+      "variance": 34.039,
+      "std": 5.8343
+    },
+    {
+      "dim": 179,
+      "variance": 31.422,
+      "std": 5.6055
+    },
+    {
+      "dim": 184,
+      "variance": 27.6163,
+      "std": 5.2551
+    }
+  ]
+}
