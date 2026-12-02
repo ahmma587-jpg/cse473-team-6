@@ -1,0 +1,11 @@
+label,wnid,class_name,train_count,train_10pct_count,val_count,test_count,converted_to_rgb,rejected
+0,n01795545,black grouse,1170,117,130,50,L:3,None
+1,n01877812,wallaby,1170,117,130,50,L:5,None
+2,n02066245,grey whale,1035,104,115,50,L:8,None
+3,n02094433,Yorkshire terrier,1170,117,130,50,L:8,None
+4,n02095314,wire-haired fox terrier,879,88,98,50,L:13,None
+5,n02814533,beach wagon,1170,117,130,50,L:17,None
+6,n03404251,fur coat,1170,117,130,50,L:43,None
+7,n04252077,snowmobile,1170,117,130,50,L:7,None
+8,n04525305,vending machine,1170,117,130,50,L:8,None
+9,n07613480,trifle,1170,117,130,50,None,None
