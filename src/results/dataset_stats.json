@@ -1,0 +1,23 @@
+{
+  "seed": 42,
+  "image_size": 64,
+  "preprocessing": "Convert non-RGB to RGB -> Center crop to min(W,H) -> Bicubic resize to 64x64",
+  "splits": {
+    "train": 11274,
+    "train_10pct": 1128,
+    "val": 1253,
+    "test": 500
+  },
+  "train_channel_mean_0_1": [
+    0.36331382393836975,
+    0.36331382393836975,
+    0.36331382393836975
+  ],
+  "train_channel_std_0_1": [
+    0.26994702219963074,
+    0.25493738055229187,
+    0.25639891624450684
+  ],
+  "npz_sha256": "09e647dc9e5277f6651dd3b26f4ee4177fcf51447cc89711533d0423ba6c6e64",
+  "npz_size_mb": 152.77
+}
