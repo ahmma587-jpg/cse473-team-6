@@ -1,0 +1,11 @@
+run_id,regime,model_type,model_label,trainable_params,total_params,val_acc,val_macro_f1,test_acc,test_macro_f1,training_time_sec,peak_gpu_memory_mb
+cls_100pct_linear_probe,100pct,linear_probe,Linear Probe,2570,1440778,0.48923,0.48517,0.482,0.47464,20.91,60.26
+cls_100pct_mlp_probe,100pct,mlp_probe,MLP Probe,34186,1472394,0.59138,0.58937,0.562,0.56302,20.64,60.75
+cls_100pct_finetune_ae,100pct,finetune_ae,Fine-tuned AE,1440778,1440778,0.74621,0.74295,0.7,0.69817,36.79,111.15
+cls_100pct_scratch_cnn,100pct,scratch_cnn,Scratch CNN,1440778,1440778,0.79649,0.79163,0.772,0.77099,37.54,111.15
+cls_100pct_pretrained_resnet18,100pct,pretrained_resnet18,Pretrained ResNet-18,11181642,11181642,0.98404,0.98398,0.978,0.97798,270.42,1732.89
+cls_10pct_linear_probe,10pct,linear_probe,Linear Probe,2570,1440778,0.40064,0.40032,0.37,0.36206,8.94,43.42
+cls_10pct_mlp_probe,10pct,mlp_probe,MLP Probe,34186,1472394,0.44054,0.43973,0.436,0.43115,9.89,43.9
+cls_10pct_finetune_ae,10pct,finetune_ae,Fine-tuned AE,1440778,1440778,0.51556,0.51173,0.494,0.48926,12.51,75.5
+cls_10pct_scratch_cnn,10pct,scratch_cnn,Scratch CNN,1440778,1440778,0.60654,0.60192,0.556,0.55477,12.56,75.5
+cls_10pct_pretrained_resnet18,10pct,pretrained_resnet18,Pretrained ResNet-18,11181642,11181642,0.96329,0.96296,0.956,0.956,41.29,1014.13

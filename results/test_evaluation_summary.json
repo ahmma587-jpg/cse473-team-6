@@ -1,0 +1,552 @@
+{
+  "cls_100pct_linear_probe": {
+    "test_acc": 0.482,
+    "test_macro_f1": 0.47464,
+    "per_class_acc": {
+      "0: black grouse": 0.58,
+      "1: wallaby": 0.46,
+      "2: grey whale": 0.7,
+      "3: Yorkshire terrier": 0.18,
+      "4: wire-haired fox terrier": 0.3,
+      "5: beach wagon": 0.46,
+      "6: fur coat": 0.4,
+      "7: snowmobile": 0.68,
+      "8: vending machine": 0.5,
+      "9: trifle": 0.56
+    },
+    "per_class_f1": {
+      "0: black grouse": 0.6237,
+      "1: wallaby": 0.3966,
+      "2: grey whale": 0.6364,
+      "3: Yorkshire terrier": 0.2368,
+      "4: wire-haired fox terrier": 0.3797,
+      "5: beach wagon": 0.5227,
+      "6: fur coat": 0.3922,
+      "7: snowmobile": 0.6239,
+      "8: vending machine": 0.4717,
+      "9: trifle": 0.4628
+    },
+    "top_confusions": [
+      {
+        "true": "4: wire-haired fox terrier",
+        "predicted": "1: wallaby",
+        "count": 21
+      },
+      {
+        "true": "3: Yorkshire terrier",
+        "predicted": "9: trifle",
+        "count": 14
+      },
+      {
+        "true": "6: fur coat",
+        "predicted": "8: vending machine",
+        "count": 10
+      },
+      {
+        "true": "3: Yorkshire terrier",
+        "predicted": "6: fur coat",
+        "count": 8
+      },
+      {
+        "true": "8: vending machine",
+        "predicted": "6: fur coat",
+        "count": 7
+      }
+    ]
+  },
+  "cls_100pct_mlp_probe": {
+    "test_acc": 0.562,
+    "test_macro_f1": 0.56302,
+    "per_class_acc": {
+      "0: black grouse": 0.54,
+      "1: wallaby": 0.5,
+      "2: grey whale": 0.72,
+      "3: Yorkshire terrier": 0.38,
+      "4: wire-haired fox terrier": 0.38,
+      "5: beach wagon": 0.66,
+      "6: fur coat": 0.56,
+      "7: snowmobile": 0.64,
+      "8: vending machine": 0.62,
+      "9: trifle": 0.62
+    },
+    "per_class_f1": {
+      "0: black grouse": 0.5567,
+      "1: wallaby": 0.4032,
+      "2: grey whale": 0.7273,
+      "3: Yorkshire terrier": 0.4086,
+      "4: wire-haired fox terrier": 0.475,
+      "5: beach wagon": 0.6667,
+      "6: fur coat": 0.5773,
+      "7: snowmobile": 0.6214,
+      "8: vending machine": 0.62,
+      "9: trifle": 0.5741
+    },
+    "top_confusions": [
+      {
+        "true": "4: wire-haired fox terrier",
+        "predicted": "1: wallaby",
+        "count": 17
+      },
+      {
+        "true": "3: Yorkshire terrier",
+        "predicted": "1: wallaby",
+        "count": 13
+      },
+      {
+        "true": "0: black grouse",
+        "predicted": "1: wallaby",
+        "count": 10
+      },
+      {
+        "true": "1: wallaby",
+        "predicted": "3: Yorkshire terrier",
+        "count": 8
+      },
+      {
+        "true": "3: Yorkshire terrier",
+        "predicted": "9: trifle",
+        "count": 7
+      }
+    ]
+  },
+  "cls_100pct_finetune_ae": {
+    "test_acc": 0.7,
+    "test_macro_f1": 0.69817,
+    "per_class_acc": {
+      "0: black grouse": 0.74,
+      "1: wallaby": 0.5,
+      "2: grey whale": 0.8,
+      "3: Yorkshire terrier": 0.54,
+      "4: wire-haired fox terrier": 0.54,
+      "5: beach wagon": 0.8,
+      "6: fur coat": 0.6,
+      "7: snowmobile": 0.8,
+      "8: vending machine": 0.82,
+      "9: trifle": 0.86
+    },
+    "per_class_f1": {
+      "0: black grouse": 0.7475,
+      "1: wallaby": 0.4808,
+      "2: grey whale": 0.7921,
+      "3: Yorkshire terrier": 0.551,
+      "4: wire-haired fox terrier": 0.5934,
+      "5: beach wagon": 0.7921,
+      "6: fur coat": 0.6316,
+      "7: snowmobile": 0.7843,
+      "8: vending machine": 0.82,
+      "9: trifle": 0.789
+    },
+    "top_confusions": [
+      {
+        "true": "4: wire-haired fox terrier",
+        "predicted": "1: wallaby",
+        "count": 9
+      },
+      {
+        "true": "4: wire-haired fox terrier",
+        "predicted": "3: Yorkshire terrier",
+        "count": 8
+      },
+      {
+        "true": "1: wallaby",
+        "predicted": "4: wire-haired fox terrier",
+        "count": 8
+      },
+      {
+        "true": "3: Yorkshire terrier",
+        "predicted": "1: wallaby",
+        "count": 7
+      },
+      {
+        "true": "3: Yorkshire terrier",
+        "predicted": "9: trifle",
+        "count": 6
+      }
+    ]
+  },
+  "cls_100pct_scratch_cnn": {
+    "test_acc": 0.772,
+    "test_macro_f1": 0.77099,
+    "per_class_acc": {
+      "0: black grouse": 0.8,
+      "1: wallaby": 0.6,
+      "2: grey whale": 0.86,
+      "3: Yorkshire terrier": 0.58,
+      "4: wire-haired fox terrier": 0.62,
+      "5: beach wagon": 0.82,
+      "6: fur coat": 0.74,
+      "7: snowmobile": 0.88,
+      "8: vending machine": 0.92,
+      "9: trifle": 0.9
+    },
+    "per_class_f1": {
+      "0: black grouse": 0.7921,
+      "1: wallaby": 0.6122,
+      "2: grey whale": 0.8776,
+      "3: Yorkshire terrier": 0.617,
+      "4: wire-haired fox terrier": 0.6392,
+      "5: beach wagon": 0.8632,
+      "6: fur coat": 0.6852,
+      "7: snowmobile": 0.8381,
+      "8: vending machine": 0.92,
+      "9: trifle": 0.8654
+    },
+    "top_confusions": [
+      {
+        "true": "4: wire-haired fox terrier",
+        "predicted": "3: Yorkshire terrier",
+        "count": 6
+      },
+      {
+        "true": "4: wire-haired fox terrier",
+        "predicted": "1: wallaby",
+        "count": 6
+      },
+      {
+        "true": "1: wallaby",
+        "predicted": "6: fur coat",
+        "count": 6
+      },
+      {
+        "true": "6: fur coat",
+        "predicted": "4: wire-haired fox terrier",
+        "count": 5
+      },
+      {
+        "true": "3: Yorkshire terrier",
+        "predicted": "9: trifle",
+        "count": 5
+      }
+    ]
+  },
+  "cls_100pct_pretrained_resnet18": {
+    "test_acc": 0.978,
+    "test_macro_f1": 0.97798,
+    "per_class_acc": {
+      "0: black grouse": 0.98,
+      "1: wallaby": 0.98,
+      "2: grey whale": 0.96,
+      "3: Yorkshire terrier": 0.9,
+      "4: wire-haired fox terrier": 1.0,
+      "5: beach wagon": 0.98,
+      "6: fur coat": 1.0,
+      "7: snowmobile": 0.98,
+      "8: vending machine": 1.0,
+      "9: trifle": 1.0
+    },
+    "per_class_f1": {
+      "0: black grouse": 0.98,
+      "1: wallaby": 0.98,
+      "2: grey whale": 0.9796,
+      "3: Yorkshire terrier": 0.9375,
+      "4: wire-haired fox terrier": 0.9524,
+      "5: beach wagon": 0.9899,
+      "6: fur coat": 0.9901,
+      "7: snowmobile": 0.9703,
+      "8: vending machine": 1.0,
+      "9: trifle": 1.0
+    },
+    "top_confusions": [
+      {
+        "true": "3: Yorkshire terrier",
+        "predicted": "4: wire-haired fox terrier",
+        "count": 3
+      },
+      {
+        "true": "7: snowmobile",
+        "predicted": "0: black grouse",
+        "count": 1
+      },
+      {
+        "true": "5: beach wagon",
+        "predicted": "7: snowmobile",
+        "count": 1
+      },
+      {
+        "true": "3: Yorkshire terrier",
+        "predicted": "7: snowmobile",
+        "count": 1
+      },
+      {
+        "true": "3: Yorkshire terrier",
+        "predicted": "6: fur coat",
+        "count": 1
+      }
+    ]
+  },
+  "cls_10pct_linear_probe": {
+    "test_acc": 0.37,
+    "test_macro_f1": 0.36206,
+    "per_class_acc": {
+      "0: black grouse": 0.5,
+      "1: wallaby": 0.28,
+      "2: grey whale": 0.68,
+      "3: Yorkshire terrier": 0.12,
+      "4: wire-haired fox terrier": 0.3,
+      "5: beach wagon": 0.4,
+      "6: fur coat": 0.2,
+      "7: snowmobile": 0.46,
+      "8: vending machine": 0.32,
+      "9: trifle": 0.44
+    },
+    "per_class_f1": {
+      "0: black grouse": 0.4202,
+      "1: wallaby": 0.28,
+      "2: grey whale": 0.6182,
+      "3: Yorkshire terrier": 0.1379,
+      "4: wire-haired fox terrier": 0.3333,
+      "5: beach wagon": 0.4167,
+      "6: fur coat": 0.2273,
+      "7: snowmobile": 0.4842,
+      "8: vending machine": 0.3168,
+      "9: trifle": 0.386
+    },
+    "top_confusions": [
+      {
+        "true": "7: snowmobile",
+        "predicted": "0: black grouse",
+        "count": 10
+      },
+      {
+        "true": "3: Yorkshire terrier",
+        "predicted": "9: trifle",
+        "count": 10
+      },
+      {
+        "true": "3: Yorkshire terrier",
+        "predicted": "0: black grouse",
+        "count": 10
+      },
+      {
+        "true": "4: wire-haired fox terrier",
+        "predicted": "1: wallaby",
+        "count": 9
+      },
+      {
+        "true": "8: vending machine",
+        "predicted": "6: fur coat",
+        "count": 8
+      }
+    ]
+  },
+  "cls_10pct_mlp_probe": {
+    "test_acc": 0.436,
+    "test_macro_f1": 0.43115,
+    "per_class_acc": {
+      "0: black grouse": 0.58,
+      "1: wallaby": 0.26,
+      "2: grey whale": 0.68,
+      "3: Yorkshire terrier": 0.18,
+      "4: wire-haired fox terrier": 0.32,
+      "5: beach wagon": 0.44,
+      "6: fur coat": 0.34,
+      "7: snowmobile": 0.54,
+      "8: vending machine": 0.36,
+      "9: trifle": 0.66
+    },
+    "per_class_f1": {
+      "0: black grouse": 0.5,
+      "1: wallaby": 0.2321,
+      "2: grey whale": 0.6733,
+      "3: Yorkshire terrier": 0.2045,
+      "4: wire-haired fox terrier": 0.3765,
+      "5: beach wagon": 0.4944,
+      "6: fur coat": 0.3617,
+      "7: snowmobile": 0.5347,
+      "8: vending machine": 0.375,
+      "9: trifle": 0.5593
+    },
+    "top_confusions": [
+      {
+        "true": "4: wire-haired fox terrier",
+        "predicted": "1: wallaby",
+        "count": 11
+      },
+      {
+        "true": "3: Yorkshire terrier",
+        "predicted": "9: trifle",
+        "count": 10
+      },
+      {
+        "true": "3: Yorkshire terrier",
+        "predicted": "1: wallaby",
+        "count": 8
+      },
+      {
+        "true": "3: Yorkshire terrier",
+        "predicted": "0: black grouse",
+        "count": 8
+      },
+      {
+        "true": "0: black grouse",
+        "predicted": "1: wallaby",
+        "count": 8
+      }
+    ]
+  },
+  "cls_10pct_finetune_ae": {
+    "test_acc": 0.494,
+    "test_macro_f1": 0.48926,
+    "per_class_acc": {
+      "0: black grouse": 0.58,
+      "1: wallaby": 0.4,
+      "2: grey whale": 0.72,
+      "3: Yorkshire terrier": 0.12,
+      "4: wire-haired fox terrier": 0.32,
+      "5: beach wagon": 0.58,
+      "6: fur coat": 0.42,
+      "7: snowmobile": 0.56,
+      "8: vending machine": 0.62,
+      "9: trifle": 0.62
+    },
+    "per_class_f1": {
+      "0: black grouse": 0.537,
+      "1: wallaby": 0.339,
+      "2: grey whale": 0.7273,
+      "3: Yorkshire terrier": 0.1644,
+      "4: wire-haired fox terrier": 0.3404,
+      "5: beach wagon": 0.6517,
+      "6: fur coat": 0.3853,
+      "7: snowmobile": 0.5957,
+      "8: vending machine": 0.6078,
+      "9: trifle": 0.5439
+    },
+    "top_confusions": [
+      {
+        "true": "4: wire-haired fox terrier",
+        "predicted": "1: wallaby",
+        "count": 15
+      },
+      {
+        "true": "3: Yorkshire terrier",
+        "predicted": "6: fur coat",
+        "count": 14
+      },
+      {
+        "true": "5: beach wagon",
+        "predicted": "9: trifle",
+        "count": 9
+      },
+      {
+        "true": "0: black grouse",
+        "predicted": "1: wallaby",
+        "count": 9
+      },
+      {
+        "true": "3: Yorkshire terrier",
+        "predicted": "1: wallaby",
+        "count": 8
+      }
+    ]
+  },
+  "cls_10pct_scratch_cnn": {
+    "test_acc": 0.556,
+    "test_macro_f1": 0.55477,
+    "per_class_acc": {
+      "0: black grouse": 0.54,
+      "1: wallaby": 0.56,
+      "2: grey whale": 0.78,
+      "3: Yorkshire terrier": 0.3,
+      "4: wire-haired fox terrier": 0.32,
+      "5: beach wagon": 0.54,
+      "6: fur coat": 0.54,
+      "7: snowmobile": 0.6,
+      "8: vending machine": 0.66,
+      "9: trifle": 0.72
+    },
+    "per_class_f1": {
+      "0: black grouse": 0.6,
+      "1: wallaby": 0.4409,
+      "2: grey whale": 0.8125,
+      "3: Yorkshire terrier": 0.3333,
+      "4: wire-haired fox terrier": 0.3765,
+      "5: beach wagon": 0.5806,
+      "6: fur coat": 0.5143,
+      "7: snowmobile": 0.5882,
+      "8: vending machine": 0.6408,
+      "9: trifle": 0.6606
+    },
+    "top_confusions": [
+      {
+        "true": "4: wire-haired fox terrier",
+        "predicted": "1: wallaby",
+        "count": 19
+      },
+      {
+        "true": "0: black grouse",
+        "predicted": "1: wallaby",
+        "count": 13
+      },
+      {
+        "true": "3: Yorkshire terrier",
+        "predicted": "6: fur coat",
+        "count": 11
+      },
+      {
+        "true": "5: beach wagon",
+        "predicted": "9: trifle",
+        "count": 10
+      },
+      {
+        "true": "6: fur coat",
+        "predicted": "4: wire-haired fox terrier",
+        "count": 7
+      }
+    ]
+  },
+  "cls_10pct_pretrained_resnet18": {
+    "test_acc": 0.956,
+    "test_macro_f1": 0.956,
+    "per_class_acc": {
+      "0: black grouse": 1.0,
+      "1: wallaby": 0.9,
+      "2: grey whale": 0.94,
+      "3: Yorkshire terrier": 0.9,
+      "4: wire-haired fox terrier": 0.94,
+      "5: beach wagon": 0.94,
+      "6: fur coat": 0.98,
+      "7: snowmobile": 0.96,
+      "8: vending machine": 1.0,
+      "9: trifle": 1.0
+    },
+    "per_class_f1": {
+      "0: black grouse": 0.9804,
+      "1: wallaby": 0.9184,
+      "2: grey whale": 0.9691,
+      "3: Yorkshire terrier": 0.9278,
+      "4: wire-haired fox terrier": 0.94,
+      "5: beach wagon": 0.9691,
+      "6: fur coat": 0.9245,
+      "7: snowmobile": 0.9505,
+      "8: vending machine": 0.9901,
+      "9: trifle": 0.9901
+    },
+    "top_confusions": [
+      {
+        "true": "5: beach wagon",
+        "predicted": "7: snowmobile",
+        "count": 3
+      },
+      {
+        "true": "1: wallaby",
+        "predicted": "6: fur coat",
+        "count": 3
+      },
+      {
+        "true": "3: Yorkshire terrier",
+        "predicted": "6: fur coat",
+        "count": 2
+      },
+      {
+        "true": "3: Yorkshire terrier",
+        "predicted": "4: wire-haired fox terrier",
+        "count": 2
+      },
+      {
+        "true": "7: snowmobile",
+        "predicted": "6: fur coat",
+        "count": 1
+      }
+    ]
+  }
+}
