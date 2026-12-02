@@ -1,0 +1,16 @@
+data/
+*.npz
+*.npy
+*.JPEG
+*.jpg
+*.png
+!results/figures/*.png
+
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
