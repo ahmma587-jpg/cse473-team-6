@@ -55,13 +55,13 @@ def predict_split(model, loader, model_type: str, device, use_amp: bool = False)
 
 def main():
     parser = argparse.ArgumentParser(description="Single final TEST evaluation + Table 1.3 + Figures 5-7.")
-    parser.add_argument("--data-npz", type=Path, default=Path("/content/t38_imagenet64.npz"))
+    parser.add_argument("--data-npz", type=Path, default=Path("/content/team6_imagenet64.npz"))
     parser.add_argument(
         "--ae-ckpt",
         type=Path,
-        default=Path("/content/drive/MyDrive/CSE473_T38/checkpoints/ae/ae_run3_lat256/best.pt"),
+        default=Path("/content/drive/MyDrive/CSE473_Team6/checkpoints/ae/ae_run3_lat256/best.pt"),
     )
-    parser.add_argument("--ckpt-dir", type=Path, default=Path("/content/drive/MyDrive/CSE473_T38/checkpoints/cls"))
+    parser.add_argument("--ckpt-dir", type=Path, default=Path("/content/drive/MyDrive/CSE473_Team6/checkpoints/cls"))
     parser.add_argument("--results-dir", type=Path, default=Path("results"))
     args = parser.parse_args()
 

@@ -32,8 +32,8 @@ RUN_IDS = [
 
 def main():
     parser = argparse.ArgumentParser(description="Build Table 1.2, Fig 2, and Fig 3.")
-    parser.add_argument("--data-npz", type=Path, default=Path("/content/t38_imagenet64.npz"))
-    parser.add_argument("--ckpt-dir", type=Path, default=Path("/content/drive/MyDrive/CSE473_T38/checkpoints/ae"))
+    parser.add_argument("--data-npz", type=Path, default=Path("/content/team6_imagenet64.npz"))
+    parser.add_argument("--ckpt-dir", type=Path, default=Path("/content/drive/MyDrive/CSE473_Team6/checkpoints/ae"))
     parser.add_argument("--results-dir", type=Path, default=Path("results"))
     parser.add_argument("--chosen-run", type=str, default=None, help="Override chosen AE run_id")
     args = parser.parse_args()

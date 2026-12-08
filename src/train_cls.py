@@ -139,13 +139,13 @@ def main():
         choices=["linear_probe", "mlp_probe", "finetune_ae", "scratch_cnn", "pretrained_resnet18"],
     )
     parser.add_argument("--regime", type=str, required=True, choices=["100pct", "10pct"])
-    parser.add_argument("--data-npz", type=Path, default=Path("/content/t38_imagenet64.npz"))
+    parser.add_argument("--data-npz", type=Path, default=Path("/content/team6_imagenet64.npz"))
     parser.add_argument(
         "--ae-ckpt",
         type=Path,
-        default=Path("/content/drive/MyDrive/CSE473_T38/checkpoints/ae/ae_run3_lat256/best.pt"),
+        default=Path("/content/drive/MyDrive/CSE473_Team6/checkpoints/ae/ae_run3_lat256/best.pt"),
     )
-    parser.add_argument("--ckpt-dir", type=Path, default=Path("/content/drive/MyDrive/CSE473_T38/checkpoints/cls"))
+    parser.add_argument("--ckpt-dir", type=Path, default=Path("/content/drive/MyDrive/CSE473_Team6/checkpoints/cls"))
     parser.add_argument("--results-dir", type=Path, default=Path("results"))
     parser.add_argument("--member", type=str, default="Ahmed Mohamed (ahmma587-jpg)")
     parser.add_argument("--epochs", type=int, default=30)

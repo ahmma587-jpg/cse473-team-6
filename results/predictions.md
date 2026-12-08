@@ -1,4 +1,4 @@
-# Experimental Predictions — Team T38
+# Experimental Predictions — Team 6
 
 ## Milestone 1 — Study 1: Convolutional Autoencoder (4 Runs)
 **Author:** Ahmed Mohamed (ahmma587-jpg)
@@ -15,7 +15,7 @@
 2. **Effect of Denoising (Run 4, latent=128, Gaussian noise sigma=0.15):**
    - Adding noise to training inputs will slightly increase (or roughly match) clean VAL reconstruction MSE compared to standard Run 1 (latent=128) because the network uses part of its capacity to filter noise rather than memorizing exact pixels.
    - However, denoising is expected to learn more robust, semantically meaningful features that may generalize better when the encoder is evaluated in Step 4 classification.
-3. **Reconstruction Quality & Expected Class Overlap (Team T38):**
+3. **Reconstruction Quality & Expected Class Overlap (Team 6):**
    - Because MSE averages pixel intensities, reconstructions will look slightly blurry, especially on high-frequency textures like `fur coat` (6), `Yorkshire terrier` (3), and `wire-haired fox terrier` (4).
    - Visually similar dog breeds (`3: Yorkshire terrier` and `4: wire-haired fox terrier`) and textured classes (`6: fur coat`) are expected to overlap most in the latent space.
 ---
@@ -42,6 +42,6 @@
    - All models will drop in accuracy, with **Supervised CNN (Scratch)** suffering the largest relative drop due to overfitting on ~1,126 training images.
    - **Fine-tuned AE Encoder** is expected to beat **Supervised CNN (Scratch)** more clearly at 10% labels because unsupervised pretraining provides useful low-level edge/colour filters.
    - **Pretrained ResNet-18** should remain the most resilient in the 10% regime.
-3. **Expected Hardest & Easiest Classes (Team T38):**
+3. **Expected Hardest & Easiest Classes (Team 6):**
    - **Hardest / most confused:** Fine-grained dog breeds (`3: Yorkshire terrier` vs. `4: wire-haired fox terrier`) and natural-background classes that overlapped heavily in Step 3 (`0: black grouse` vs. `1: wallaby`).
    - **Easiest:** Visually distinct classes with strong shape/colour cues (`8: vending machine`, `2: grey whale`, `9: trifle`).

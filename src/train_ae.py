@@ -36,8 +36,8 @@ def evaluate_mse(model, loader, device):
 def main():
     parser = argparse.ArgumentParser(description="Train Convolutional Autoencoder (Step 2).")
     parser.add_argument("--run-id", type=str, required=True)
-    parser.add_argument("--data-npz", type=Path, default=Path("/content/t38_imagenet64.npz"))
-    parser.add_argument("--ckpt-dir", type=Path, default=Path("/content/drive/MyDrive/CSE473_T38/checkpoints/ae"))
+    parser.add_argument("--data-npz", type=Path, default=Path("/content/team6_imagenet64.npz"))
+    parser.add_argument("--ckpt-dir", type=Path, default=Path("/content/drive/MyDrive/CSE473_Team6/checkpoints/ae"))
     parser.add_argument("--results-dir", type=Path, default=Path("results"))
     parser.add_argument("--member", type=str, default="Ahmed Mohamed (ahmma587-jpg)")
     parser.add_argument("--latent-dim", type=int, default=128)

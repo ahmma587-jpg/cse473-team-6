@@ -13,8 +13,8 @@ from sklearn.model_selection import train_test_split
 
 ImageFile.LOAD_TRUNCATED_IMAGES = False
 
-# Official Team T38 Assignment Card
-T38_CLASSES = [
+# Official Team 6 Assignment Card
+TEAM6_CLASSES = [
     (0, "n01795545", "black grouse"),
     (1, "n01877812", "wallaby"),
     (2, "n02066245", "grey whale"),
@@ -27,8 +27,8 @@ T38_CLASSES = [
     (9, "n07613480", "trifle"),
 ]
 
-WNID_TO_LABEL = {wnid: lbl for lbl, wnid, _ in T38_CLASSES}
-LABEL_TO_NAME = {lbl: name for lbl, _, name in T38_CLASSES}
+WNID_TO_LABEL = {wnid: lbl for lbl, wnid, _ in TEAM6_CLASSES}
+LABEL_TO_NAME = {lbl: name for lbl, _, name in TEAM6_CLASSES}
 
 # Add any offensive or corrupted filenames here if discovered later (keeps dataset reproducible)
 EXCLUDED_FILENAMES = set()
@@ -102,7 +102,7 @@ def save_fig1_examples(X_train: np.ndarray, y_train: np.ndarray, out_path: Path,
     fig, axes = plt.subplots(10, n_per_class, figsize=(n_per_class * 1.4, 10 * 1.4))
     rng = np.random.default_rng(SEED)
 
-    for lbl, wnid, name in T38_CLASSES:
+    for lbl, wnid, name in TEAM6_CLASSES:
         idxs = np.where(y_train == lbl)[0]
         chosen = rng.choice(idxs, size=n_per_class, replace=False)
         for col, idx in enumerate(chosen):
@@ -112,21 +112,21 @@ def save_fig1_examples(X_train: np.ndarray, y_train: np.ndarray, out_path: Path,
             if col == 0:
                 ax.set_title(f"{lbl}: {name}", fontsize=9, loc="left", pad=2)
 
-    plt.suptitle("Team T38 — Preprocessed 64x64 RGB Examples (TRAIN)", fontsize=13, y=0.995)
+    plt.suptitle("Team 6 — Preprocessed 64x64 RGB Examples (TRAIN)", fontsize=13, y=0.995)
     plt.tight_layout()
     plt.savefig(out_path, dpi=200, bbox_inches="tight")
     plt.close(fig)
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Build Team T38 64x64 ImageNet subset.")
+    parser = argparse.ArgumentParser(description="Build Team 6 64x64 ImageNet subset.")
     parser.add_argument(
         "--data-dir",
         type=Path,
         default=Path("/kaggle/input/imagenet-object-localization-challenge"),
         help="Path to raw ILSVRC-2012 root containing ILSVRC/ and LOC_val_solution.csv",
     )
-    parser.add_argument("--out-dir", type=Path, default=Path("./output_t38"))
+    parser.add_argument("--out-dir", type=Path, default=Path("./output_team6"))
     args = parser.parse_args()
 
     train_root = args.data_dir / "ILSVRC" / "Data" / "CLS-LOC" / "train"
@@ -138,15 +138,15 @@ def main():
     assert val_csv.exists(), f"Missing val ground truth CSV: {val_csv}"
 
     # Track per-class conversion / rejection stats for Table 1.1
-    converted_per_class = {lbl: Counter() for lbl, _, _ in T38_CLASSES}
-    rejected_per_class = {lbl: Counter() for lbl, _, _ in T38_CLASSES}
+    converted_per_class = {lbl: Counter() for lbl, _, _ in TEAM6_CLASSES}
+    rejected_per_class = {lbl: Counter() for lbl, _, _ in TEAM6_CLASSES}
 
     # 1. Process raw training images (will be split 90% TRAIN / 10% VAL)
     raw_train_imgs = []
     raw_train_labels = []
     raw_train_meta = []
 
-    for lbl, wnid, name in T38_CLASSES:
+    for lbl, wnid, name in TEAM6_CLASSES:
         cls_dir = train_root / wnid
         files = sorted(cls_dir.glob("*.JPEG"))
         print(f"[TRAIN+VAL] Class {lbl} ({wnid} - {name}): {len(files)} raw files")
@@ -233,7 +233,7 @@ def main():
 
     # 4. Save single array file (for Drive/Colab)
     args.out_dir.mkdir(parents=True, exist_ok=True)
-    npz_path = args.out_dir / "t38_imagenet64.npz"
+    npz_path = args.out_dir / "team6_imagenet64.npz"
     np.savez(
         npz_path,
         X_train=X_train,
@@ -255,7 +255,7 @@ def main():
 
     # 6. Build Table 1.1 CSV
     table_rows = []
-    for lbl, wnid, name in T38_CLASSES:
+    for lbl, wnid, name in TEAM6_CLASSES:
         n_tr = int((y_train == lbl).sum())
         n_tr10 = int((y_train[train_10pct_idx] == lbl).sum())
         n_va = int((y_val == lbl).sum())

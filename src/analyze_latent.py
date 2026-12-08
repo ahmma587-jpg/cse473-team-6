@@ -46,11 +46,11 @@ def decode_batch(model, Z: np.ndarray, device) -> np.ndarray:
 
 def main():
     parser = argparse.ArgumentParser(description="Step 3: Latent space analysis (t-SNE, traversals, interpolations).")
-    parser.add_argument("--data-npz", type=Path, default=Path("/content/t38_imagenet64.npz"))
+    parser.add_argument("--data-npz", type=Path, default=Path("/content/team6_imagenet64.npz"))
     parser.add_argument(
         "--ckpt-path",
         type=Path,
-        default=Path("/content/drive/MyDrive/CSE473_T38/checkpoints/ae/ae_run3_lat256/best.pt"),
+        default=Path("/content/drive/MyDrive/CSE473_Team6/checkpoints/ae/ae_run3_lat256/best.pt"),
     )
     parser.add_argument("--results-dir", type=Path, default=Path("results"))
     parser.add_argument("--seed", type=int, default=42)

@@ -1,7 +1,7 @@
-# CSE473 — Team T38 (Milestone 1: Unsupervised Representations & Classification)
+# CSE473 — Team 6 (Milestone 1: Unsupervised Representations & Classification)
 
 **Author:** Ahmed Mohamed (`ahmma587-jpg`)  
-**Dataset:** 10-class ImageNet-64 subset (Team T38) — 13,027 images total (`64x64x3` RGB)  
+**Dataset:** 10-class ImageNet-64 subset (Team 6) — 13,027 images total (`64x64x3` RGB)  
 **Hardware:** Google Colab NVIDIA Tesla T4 GPU
 
 ---
@@ -9,7 +9,7 @@
 ## 1. Repository Structure
 
 ```text
-cse473-team-t38/
+cse473-team-6/
 ├── src/
 │   ├── build_dataset.py      # Step 1: Build stratified splits, NPZ archive, Table 1.1 & Fig 1
 │   ├── utils.py              # Seeding, run-record JSON logging, SHA-256 checkpoint manifest
