@@ -45,3 +45,21 @@
 3. **Expected Hardest & Easiest Classes (Team 6):**
    - **Hardest / most confused:** Fine-grained dog breeds (`3: Yorkshire terrier` vs. `4: wire-haired fox terrier`) and natural-background classes that overlapped heavily in Step 3 (`0: black grouse` vs. `1: wallaby`).
    - **Easiest:** Visually distinct classes with strong shape/colour cues (`8: vending machine`, `2: grey whale`, `9: trifle`).
+---
+
+## Milestone 2 — Study 1: Three Classifiers from Scratch (Step 1)
+**Author:** Ahmed Mohamed Ahmed Osman (ahmma587-jpg)
+
+### Setup
+- Three established architectures trained from scratch (random initialization, no pretrained weights) on 100% TRAIN (11,274 images, 64x64 RGB) with identical augmentation (`RandomHorizontalFlip`), identical step budget (`max_steps=4000`, `batch_size=128`), and early stopping on `VAL` macro-F1:
+  1. **Residual Network (`SmallResNet`):** 4-stage 64x64 ResNet (channels 32/64/128/256, 2 BasicBlocks/stage, ~2.80M params).
+  2. **Efficient Network (`SmallEfficientNet`):** Inverted-residual MBConv network with depthwise separable convolutions (~1.07M params).
+  3. **Vision Transformer (`SmallViT`):** Patch size 8x8 (64 patches), embed_dim=192, 6 Transformer blocks, 6 heads (~2.28M params).
+
+### Predictions
+1. **Expected Winner (`SmallResNet`):**
+   - `SmallResNet` is expected to achieve the highest `VAL` macro-F1 among the three architectures and clearly beat Milestone 1's plain 4-layer `Scratch CNN` (79.16% VAL macro-F1). Deeper convolutional layers with skip connections preserve gradient flow and provide strong spatial inductive bias (translation equivariance and local edge/texture hierarchy) well-suited to ~11.3k images.
+2. **Runner-up (`SmallEfficientNet`):**
+   - `SmallEfficientNet` will rank close behind `SmallResNet` with less than half the parameters (~1.07M vs. ~2.80M). Its depthwise separable MBConv blocks retain strong convolutional inductive bias while reducing overfitting risk, though slightly lower representational capacity in early layers may leave a small accuracy gap vs. full 3x3 convolutions.
+3. **Expected Rank #3 (`SmallViT`):**
+   - Trained strictly from scratch on only 11,274 images with basic horizontal-flip augmentation, `SmallViT` lacks built-in convolutional locality biases and relies on learning spatial relationships purely from data via self-attention. Therefore, it is expected to converge slower and score noticeably lower than both convolutional architectures on VAL.
