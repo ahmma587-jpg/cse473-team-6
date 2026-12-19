@@ -1,0 +1,7 @@
+run_id,model_label,params,val_acc,val_macro_f1,test_acc,test_macro_f1,training_time_sec,peak_gpu_memory_mb,selected
+m2_s1_resnet_t1,SmallResNet (M2 Scratch),2797610,0.89785,0.89711,0.866,0.86766,292.64,688.56,YES (Steps 2 & 5)
+m2_s1_efficient_t1,SmallEfficientNet / MBConv (M2 Scratch),1072394,0.84118,0.83623,0.816,0.81676,313.9,1407.47,
+m2_s1_vit_t1,SmallViT (M2 Scratch),2277706,0.74781,0.74557,0.678,0.68331,162.31,448.68,
+cls_100pct_finetune_ae,M1 Fine-tuned AE Encoder,1440778,0.74621,0.74295,0.7,0.69817,36.79,111.15,
+cls_100pct_scratch_cnn,M1 Supervised CNN (Scratch),1440778,0.79649,0.79163,0.772,0.77099,37.54,111.15,
+cls_100pct_pretrained_resnet18,"M1 Pretrained ResNet-18 (Ref., TEST only)",11181642,N/A (TEST only),N/A (TEST only),0.978,0.97798,270.42,1732.89,
