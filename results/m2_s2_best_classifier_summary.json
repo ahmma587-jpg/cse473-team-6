@@ -1,0 +1,35 @@
+{
+  "best_setting_base_id": "m2_s2_adam_lr1e-3",
+  "best_seed_run_id": "m2_s2_adam_lr1e-3_s42",
+  "best_ckpt_path": "/content/drive/MyDrive/CSE473_Team6/checkpoints/m2_opt/m2_s2_adam_lr1e-3_s42/best.pt",
+  "arch": "resnet_small",
+  "optimizer": "adam",
+  "optimizer_label": "Adam",
+  "lr": 0.001,
+  "weight_decay": 0.0,
+  "seeds": [
+    42,
+    123,
+    456
+  ],
+  "val_acc_mean": 0.89864,
+  "val_acc_std": 0.00485,
+  "val_macro_f1_mean": 0.89678,
+  "val_macro_f1_std": 0.00496,
+  "steps_to_90_mean": 1008.7,
+  "steps_to_90_std": 312.6,
+  "best_seed_test_acc": 0.874,
+  "best_seed_test_macro_f1": 0.87442,
+  "per_class_test_acc": [
+    0.94,
+    0.84,
+    0.86,
+    0.68,
+    0.8,
+    0.86,
+    0.86,
+    0.92,
+    1.0,
+    0.98
+  ]
+}

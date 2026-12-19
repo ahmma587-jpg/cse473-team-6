@@ -1,0 +1,19 @@
+run_id,optimizer,lr,weight_decay,seed,best_val_acc,best_val_macro_f1,steps_to_90pct,global_step,training_time_sec,peak_gpu_mb,test_acc,test_macro_f1,notes
+m2_s2_sgd_nesterov_lr0p01_s42,SGD + Nesterov,0.01,0.0,42,0.84118,0.83855,712,4000,323.11,679.75,,,
+m2_s2_sgd_nesterov_lr0p03_s42,SGD + Nesterov,0.03,0.0,42,0.87869,0.87648,801,4000,325.48,679.75,,,
+m2_s2_sgd_nesterov_lr0p1_s42,SGD + Nesterov,0.1,0.0,42,0.89864,0.89751,979,4000,325.11,679.75,,,Best LR for optimiser
+m2_s2_rmsprop_lr1e-4_s42,RMSprop,0.0001,0.0,42,0.82123,0.81911,1691,4000,326.42,679.75,,,
+m2_s2_rmsprop_lr3e-4_s42,RMSprop,0.0003,0.0,42,0.88109,0.87822,1691,4000,329.01,679.75,,,
+m2_s2_rmsprop_lr1e-3_s42,RMSprop,0.001,0.0,42,0.88827,0.88717,890,4000,329.11,679.75,,,Best LR for optimiser
+m2_s2_adam_lr3e-4_s42,Adam,0.0003,0.0,42,0.87231,0.87037,1157,4000,329.49,688.56,,,
+m2_s2_adam_lr1e-3_s42,Adam,0.001,0.0,42,0.90423,0.9025,979,4000,328.46,688.56,0.874,0.87442,BEST CLASSIFIER (tested once)
+m2_s2_adam_lr3e-3_s42,Adam,0.003,0.0,42,0.89705,0.89422,979,4000,328.3,688.56,,,
+m2_s2_nadam_lr3e-4_s42,NAdam,0.0003,0.0,42,0.86672,0.86515,1424,4000,329.34,688.56,,,
+m2_s2_nadam_lr1e-3_s42,NAdam,0.001,0.0,42,0.89625,0.89551,1068,4000,329.68,688.56,,,
+m2_s2_nadam_lr3e-3_s42,NAdam,0.003,0.0,42,0.89944,0.89821,890,4000,329.29,688.56,,,Best LR for optimiser
+m2_s2_adamw_lr3e-4_s42,AdamW,0.0003,0.01,42,0.86991,0.86901,801,4000,326.95,688.56,,,
+m2_s2_adamw_lr1e-3_s42,AdamW,0.001,0.01,42,0.89785,0.89711,1068,3649,298.66,688.56,,,Best LR for optimiser
+m2_s2_adamw_lr3e-3_s42,AdamW,0.003,0.01,42,0.89785,0.89596,890,4000,327.28,688.56,,,
+m2_s2_adam_lr1e-3_s123,Adam,0.001,0.0,123,0.89545,0.89373,712,4000,326.89,688.56,,,Extra seed of best setting
+m2_s2_adam_lr1e-3_s456,Adam,0.001,0.0,456,0.89625,0.8941,1335,4000,328.35,688.56,,,Extra seed of best setting
+m2_s2_adam_lr1e-3_3seed_summary,Adam (3-seed mean ± std),0.001,0.0,"42,123,456",0.89864 ± 0.00485,0.89678 ± 0.00496,1008.7 ± 312.6,-,327.9 ± 0.9,688.56,0.874,0.87442,Best seed=42 evaluated once on TEST
