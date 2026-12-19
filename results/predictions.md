@@ -63,3 +63,21 @@
    - `SmallEfficientNet` will rank close behind `SmallResNet` with less than half the parameters (~1.07M vs. ~2.80M). Its depthwise separable MBConv blocks retain strong convolutional inductive bias while reducing overfitting risk, though slightly lower representational capacity in early layers may leave a small accuracy gap vs. full 3x3 convolutions.
 3. **Expected Rank #3 (`SmallViT`):**
    - Trained strictly from scratch on only 11,274 images with basic horizontal-flip augmentation, `SmallViT` lacks built-in convolutional locality biases and relies on learning spatial relationships purely from data via self-attention. Therefore, it is expected to converge slower and score noticeably lower than both convolutional architectures on VAL.
+---
+
+## Milestone 2 — Study 2: Five Optimisers on SmallResNet (Step 2)
+**Author:** Ahmed Mohamed Ahmed Osman (ahmma587-jpg)
+
+### Setup
+- Selected classifier from Step 1: `SmallResNet` (2,797,610 params, 89.71% VAL macro-F1).
+- Five optimisers compared with 3 logarithmically spaced learning rates each (15 runs total), holding model, augmentation (`RandomHorizontalFlip`), batch size (128), cosine schedule with 200-step warmup, and step budget (`max_steps=4000`, early stopping on VAL) fixed. All other hyperparameters follow PyTorch library defaults:
+  1. `SGD + Nesterov` (`momentum=0.9`, `nesterov=True`, `wd=0`): `lr in {0.01, 0.03, 0.1}` (higher range since SGD does not normalize gradients by running RMS).
+  2. `RMSprop` (`alpha=0.99`, `eps=1e-8`, `wd=0`): `lr in {1e-4, 3e-4, 1e-3}` (lower range since un-damped RMS scaling can oscillate at large LRs).
+  3. `Adam` (`betas=(0.9, 0.999)`, `eps=1e-8`, `wd=0`): `lr in {3e-4, 1e-3, 3e-3}`.
+  4. `NAdam` (`betas=(0.9, 0.999)`, `eps=1e-8`, `wd=0`): `lr in {3e-4, 1e-3, 3e-3}`.
+  5. `AdamW` (`betas=(0.9, 0.999)`, `eps=1e-8`, `wd=1e-2` decoupled): `lr in {3e-4, 1e-3, 3e-3}`.
+
+### Predictions
+1. **Best Final VAL Macro-F1:** `AdamW` (at `lr=1e-3`) or `SGD + Nesterov` (at `lr=0.03` or `0.1`) is expected to achieve the highest final VAL macro-F1. `AdamW`'s decoupled weight decay regularizes the 2.80M weights better than plain `Adam`/`NAdam` (`wd=0`), reducing overfitting on 11,274 images.
+2. **Fastest Convergence (Steps to 90% of Best VAL Accuracy):** `NAdam` and `Adam` are expected to reach 90% of their peak VAL accuracy in the fewest training steps due to adaptive per-parameter step scaling and Nesterov lookahead, whereas `SGD + Nesterov` will converge more slowly in early steps.
+3. **Learning-Rate Sensitivity:** `RMSprop` at `1e-3` and `Adam`/`NAdam` at `3e-3` are expected to show noticeable drops or instability compared to their middle learning rates, while the lowest learning rates will under-converge within the 4,000-step budget.
