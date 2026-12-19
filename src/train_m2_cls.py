@@ -352,8 +352,7 @@ def main():
             "commit_hash": commit_hash,
         },
     )
-    print(f"DONE {args.run_id} -> Best VAL F1: {best_val_f1:.4f} | Acc: {best_val_acc:.4f} | Steps to 90%: {steps_to_90} | Time: {total_train_sec:.1f}s
-")
+    print(f"DONE {args.run_id} -> Best VAL F1: {best_val_f1:.4f} | Acc: {best_val_acc:.4f} | Steps to 90%: {steps_to_90} | Time: {total_train_sec:.1f}s")
 
 
 if __name__ == "__main__":
