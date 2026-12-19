@@ -1,0 +1,52 @@
+{
+  "steps": 60,
+  "dtype": "float64",
+  "hyperparams": {
+    "lr": 0.05,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "weight_decay": 0.01
+  },
+  "overall_max_abs_diff": 1.5543122344752192e-15,
+  "checkpoints": [
+    {
+      "step": 1,
+      "library_w": -0.05264555267832555,
+      "own_w": -0.05264555267832555,
+      "max_abs_diff_all_params": 0.0
+    },
+    {
+      "step": 2,
+      "library_w": -0.05960717345254346,
+      "own_w": -0.059607173452543454,
+      "max_abs_diff_all_params": 5.551115123125783e-17
+    },
+    {
+      "step": 3,
+      "library_w": -0.047849583802936094,
+      "own_w": -0.047849583802936094,
+      "max_abs_diff_all_params": 5.551115123125783e-17
+    },
+    {
+      "step": 10,
+      "library_w": 0.09525740308737364,
+      "own_w": 0.09525740308737361,
+      "max_abs_diff_all_params": 2.220446049250313e-16
+    },
+    {
+      "step": 30,
+      "library_w": 0.10017205962900316,
+      "own_w": 0.10017205962900298,
+      "max_abs_diff_all_params": 5.551115123125783e-16
+    },
+    {
+      "step": 60,
+      "library_w": -0.36239243953685585,
+      "own_w": -0.3623924395368562,
+      "max_abs_diff_all_params": 1.5543122344752192e-15
+    }
+  ]
+}
