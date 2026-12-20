@@ -95,3 +95,17 @@
 1. **$N(0, I)$ vs. Fitted Gaussian:** Standard normal $N(0, I)$ codes will fall far outside the learned latent manifold of the plain autoencoder and decode into noisy, unrecognizable colour smudges (high FID). Fitting a Ledoit-Wolf Gaussian to `TRAIN` codes will land inside the decoder's learned region and yield far more coherent global layouts and much lower FID, though images will remain visibly blurry due to MSE reconstruction training.
 2. **Class-Conditional Generation & Classifier Agreement:** Per-class Gaussians will capture coarse background/colour signatures (e.g., blue ocean for `grey whale`, white snow for `snowmobile`, structured grids for `vending machine`), so those classes will achieve the highest classifier agreement, while fine-grained textured classes (`Yorkshire terrier`, `wire-haired fox terrier`, `wallaby`) will have lower agreement and modest overall agreement (~20%–45%).
 3. **Copy Check:** Because random Gaussian draws rarely coincide with exact training codes in 256-D space, nearest `TRAIN` neighbors will share similar overall colour/layout rather than being pixel copies (nearest-neighbor pixel RMSE well above zero).
+---
+
+## Milestone 2 — Study 4: Autoencoder with Discriminator (Step 4)
+**Author:** Ahmed Mohamed Ahmed Osman (ahmma587-jpg)
+
+### Setup
+- Adding a scratch-trained convolutional Discriminator (4 `Conv 4x4, stride=2 + LeakyReLU` layers -> `4x4x512` -> `Linear(8192->1)`, ~2.76M params, zero pretrained losses — no VGG/LPIPS) in alternating adversarial training with `ae_run3_lat256`:
+  - Encoder + Decoder objective: $\mathcal{L}_{AE} = \text{MSE}(x, \hat{x}) + \lambda_{\text{adv}} \cdot \mathcal{L}_{\text{adv}}(D(\hat{x}))$.
+  - Two runs documented: (1) an unstabilized run (`lr_d=1e-3`, no spectral norm, `lambda_adv=0.05`) to expose failure behavior (early discriminator dominance), and (2) a stabilized run (Spectral Normalization on D, one-sided label smoothing `real=0.9`, TTUR `lr_ae=2e-4`, `lr_d=1e-4`, `betas=(0.5, 0.999)`, `lambda_adv=0.005`, 40 epochs).
+- After training, D is discarded, Ledoit-Wolf Gaussians are refitted on the new encoder's `TRAIN` codes, and both generators are compared on VAL rebuilds, 5,000-image FID, Classifier Agreement, and Copy Check.
+
+### Predictions
+1. **Failure Mode (Unstabilized Run):** Without Spectral Normalization and with a 10x larger discriminator learning rate (`1e-3`) and high `lambda_adv=0.05`, the Discriminator will rapidly achieve near-perfect separation (`D_loss -> 0`, `P(real) -> 1`, `P(fake) -> 0`), starving the decoder of useful gradients (Early Dominance) and degrading reconstruction MSE.
+2. **Sharpness vs. Pixel MSE Trade-off (Stable Run):** In the stabilized run, `P(real)` and `P(fake)` will remain balanced near `0.5`. Reconstructed and generated images will show noticeably sharper textures and edges than Plain AE, lowering FID below Plain AE's `234.57` (class-conditional) and improving Classifier Agreement above `29.62%`, while per-pixel VAL MSE will rise slightly above `0.009276` (since pixel-MSE rewards blurry averaging whereas adversarial loss rewards crisp high-frequency detail).
