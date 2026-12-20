@@ -81,3 +81,17 @@
 1. **Best Final VAL Macro-F1:** `AdamW` (at `lr=1e-3`) or `SGD + Nesterov` (at `lr=0.03` or `0.1`) is expected to achieve the highest final VAL macro-F1. `AdamW`'s decoupled weight decay regularizes the 2.80M weights better than plain `Adam`/`NAdam` (`wd=0`), reducing overfitting on 11,274 images.
 2. **Fastest Convergence (Steps to 90% of Best VAL Accuracy):** `NAdam` and `Adam` are expected to reach 90% of their peak VAL accuracy in the fewest training steps due to adaptive per-parameter step scaling and Nesterov lookahead, whereas `SGD + Nesterov` will converge more slowly in early steps.
 3. **Learning-Rate Sensitivity:** `RMSprop` at `1e-3` and `Adam`/`NAdam` at `3e-3` are expected to show noticeable drops or instability compared to their middle learning rates, while the lowest learning rates will under-converge within the 4,000-step budget.
+---
+
+## Milestone 2 — Study 3: Image Generation from the Autoencoder Decoder (Step 3)
+**Author:** Ahmed Mohamed Ahmed Osman (ahmma587-jpg)
+
+### Setup
+- Selected Milestone 1 autoencoder: `ae_run3_lat256` (`latent_dim=256`, VAL MSE = 0.009276), with **no new training**.
+- All 11,274 `TRAIN` images are encoded once without augmentation. Because `latent_dim=256 > 128` (~879–1,170 samples per class), we fit **Ledoit-Wolf shrinkage Gaussians** (one global Gaussian on all `TRAIN` codes and 10 class-conditional Gaussians on per-class `TRAIN` codes) and sample via Cholesky factorization ($z = \mu + L\epsilon$).
+- Evaluation: FID against `TRAIN` (5,000 generated images using `torchmetrics` / `torch-fidelity`), Classifier Agreement using the best Step 2 classifier (`SmallResNet` with `Adam lr=1e-3`, 87.40% TEST Acc), and nearest-neighbor Copy Check against `TRAIN`.
+
+### Predictions
+1. **$N(0, I)$ vs. Fitted Gaussian:** Standard normal $N(0, I)$ codes will fall far outside the learned latent manifold of the plain autoencoder and decode into noisy, unrecognizable colour smudges (high FID). Fitting a Ledoit-Wolf Gaussian to `TRAIN` codes will land inside the decoder's learned region and yield far more coherent global layouts and much lower FID, though images will remain visibly blurry due to MSE reconstruction training.
+2. **Class-Conditional Generation & Classifier Agreement:** Per-class Gaussians will capture coarse background/colour signatures (e.g., blue ocean for `grey whale`, white snow for `snowmobile`, structured grids for `vending machine`), so those classes will achieve the highest classifier agreement, while fine-grained textured classes (`Yorkshire terrier`, `wire-haired fox terrier`, `wallaby`) will have lower agreement and modest overall agreement (~20%–45%).
+3. **Copy Check:** Because random Gaussian draws rarely coincide with exact training codes in 256-D space, nearest `TRAIN` neighbors will share similar overall colour/layout rather than being pixel copies (nearest-neighbor pixel RMSE well above zero).
