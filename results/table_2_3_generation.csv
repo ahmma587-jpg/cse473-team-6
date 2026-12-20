@@ -1,0 +1,3 @@
+generator,fid_class_cond_5000,fid_global_5000,classifier_agreement,val_recon_mse_0_1,training_time_sec,selected_for_step5
+Plain Autoencoder (ae_run3_lat256),234.57,241.1,0.2962,0.009276,124.34,YES (lower FID)
+AE + Discriminator (m2_s4_aedisc_stable),240.02,247.43,0.3484,0.013043,750.34,
