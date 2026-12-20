@@ -1,0 +1,17 @@
+{
+  "generator": "Plain Autoencoder (ae_run3_lat256, lower FID=234.57)",
+  "fitted_on": "10% labelled subset only (1,128 images)",
+  "generated_count": 1128,
+  "per_class_shrinkage": {
+    "0: black grouse": 0.28373,
+    "1: wallaby": 0.33216,
+    "2: grey whale": 0.16612,
+    "3: Yorkshire terrier": 0.19546,
+    "4: wire-haired fox terrier": 0.25239,
+    "5: beach wagon": 0.28556,
+    "6: fur coat": 0.18225,
+    "7: snowmobile": 0.18577,
+    "8: vending machine": 0.37415,
+    "9: trifle": 0.23412
+  }
+}
