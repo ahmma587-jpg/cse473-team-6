@@ -1,0 +1,54 @@
+{
+  "run_id": "m2_s3_ae_generation",
+  "task": "m2_generation_plain_ae",
+  "generator": "ae_run3_lat256",
+  "member": "Ahmed Mohamed (ahmma587-jpg)",
+  "commit_hash": "8391763",
+  "gpu": "Tesla T4",
+  "config": {
+    "latent_dim": 256,
+    "covariance_method": "Ledoit-Wolf shrinkage (sklearn.covariance.LedoitWolf)",
+    "fid_library": "torchmetrics==1.9.0 (FrechetInceptionDistance, feature=2048, torch-fidelity Inception-v3)",
+    "num_generated_for_fid": 5000,
+    "num_real_train": 11274,
+    "best_classifier_ckpt": "/content/drive/MyDrive/CSE473_Team6/checkpoints/m2_opt/m2_s2_adam_lr1e-3_s42/best.pt",
+    "seed": 42
+  },
+  "global_shrinkage": 0.00364,
+  "per_class_shrinkage": {
+    "0: black grouse": 0.03348,
+    "1: wallaby": 0.04155,
+    "2: grey whale": 0.02249,
+    "3: Yorkshire terrier": 0.03105,
+    "4: wire-haired fox terrier": 0.05016,
+    "5: beach wagon": 0.03255,
+    "6: fur coat": 0.02512,
+    "7: snowmobile": 0.02607,
+    "8: vending machine": 0.0489,
+    "9: trifle": 0.03094
+  },
+  "ae_training_time_sec": 124.34,
+  "eval_time_sec": 220.11,
+  "metrics": {
+    "val_recon_mse_0_1": 0.009276,
+    "fid_n01_5000": 375.93,
+    "fid_global_gaussian_5000": 241.1,
+    "fid_class_cond_5000": 234.57,
+    "classifier_agreement_overall": 0.2962,
+    "classifier_agreement_per_class": {
+      "0: black grouse": 0.098,
+      "1: wallaby": 0.014,
+      "2: grey whale": 0.762,
+      "3: Yorkshire terrier": 0.368,
+      "4: wire-haired fox terrier": 0.762,
+      "5: beach wagon": 0.0,
+      "6: fur coat": 0.468,
+      "7: snowmobile": 0.068,
+      "8: vending machine": 0.0,
+      "9: trifle": 0.422
+    },
+    "copy_check_500_rmse_min": 0.1246,
+    "copy_check_500_rmse_median": 0.1897,
+    "copy_check_500_rmse_mean": 0.187
+  }
+}
