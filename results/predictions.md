@@ -109,3 +109,19 @@
 ### Predictions
 1. **Failure Mode (Unstabilized Run):** Without Spectral Normalization and with a 10x larger discriminator learning rate (`1e-3`) and high `lambda_adv=0.05`, the Discriminator will rapidly achieve near-perfect separation (`D_loss -> 0`, `P(real) -> 1`, `P(fake) -> 0`), starving the decoder of useful gradients (Early Dominance) and degrading reconstruction MSE.
 2. **Sharpness vs. Pixel MSE Trade-off (Stable Run):** In the stabilized run, `P(real)` and `P(fake)` will remain balanced near `0.5`. Reconstructed and generated images will show noticeably sharper textures and edges than Plain AE, lowering FID below Plain AE's `234.57` (class-conditional) and improving Classifier Agreement above `29.62%`, while per-pixel VAL MSE will rise slightly above `0.009276` (since pixel-MSE rewards blurry averaging whereas adversarial loss rewards crisp high-frequency detail).
+---
+
+## Milestone 2 — Study 5: Usefulness of Generated Images at 10% Labels (Step 5)
+**Author:** Ahmed Mohamed Ahmed Osman (ahmma587-jpg)
+
+### Setup
+- Selected generator (lower FID in Table 2.3): **Plain Autoencoder (`ae_run3_lat256`)** (Class-Conditional FID = `234.57` vs. `240.02` for AE + Discriminator).
+- Strict 10% label budget: per-class Ledoit-Wolf Gaussians are fitted **exclusively** on the encoded codes of the saved Milestone 1 10% labelled subset (`1,128` images, 88–117 per class).
+- Best classifier & optimiser from Step 2 held fixed: `SmallResNet` + `Adam (lr=1e-3, wd=0.0)`, identical augmentation (`RandomHorizontalFlip`), identical step budget (`max_steps=4000`, early stopping on VAL).
+- Two regimes × 3 seeds (`42, 123, 456`) = 6 runs:
+  - **Ratio 0:** 1,128 real labelled images only.
+  - **Ratio 1:** 1,128 real + 1,128 generated images (1 generated image per real labelled image per class = 2,256 total).
+
+### Predictions
+1. **Expected Outcome (Slight Degradation or Tie):** Adding Ratio 1 generated images from the Plain Autoencoder is expected to result in either a **slight degradation** or a **statistical tie** compared to Ratio 0 on VAL and TEST macro-F1.
+2. **Reasoning:** Although the synthetic images double the nominal dataset size and may provide minor colour/background regularization, Step 3 showed that Plain AE samples are blurry (FID = 234.57) with only `29.62%` overall classifier agreement (and `0%` on `beach wagon` and `vending machine`). Furthermore, fitting 256-D Gaussians on only ~88–117 labelled samples per class increases estimation noise, introducing label-noisy/blurry examples that can dilute the crisp discriminative features `SmallResNet` learns from the real 10% images.
