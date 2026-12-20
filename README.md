@@ -100,3 +100,29 @@ python src/evaluate_cls.py
 # Run automated verification tests
 pytest -v tests/
 ```
+
+---
+
+## Milestone 2 Summary (Classifiers, Optimisers, Generative AE, Discriminator & 10% Usefulness)
+
+All Milestone 2 experiments were pre-registered in `results/predictions.md`, logged under `results/runs/m2_*.json`, verified on `VAL` before single held-out `TEST` evaluations, and tagged as `m2-final`.
+
+### Key Results
+- **Step 1 — Three Classifiers from Scratch (100% TRAIN, `table_2_1_classifiers.csv`):**
+  - `SmallResNet` (2.80M params, **selected**): VAL F1 = `89.71%`, TEST Acc = `86.60%`, TEST F1 = `86.77%` (+9.67% over M1 Scratch CNN).
+  - `SmallEfficientNet / MBConv` (1.07M params): VAL F1 = `83.62%`, TEST Acc = `81.60%`, TEST F1 = `81.68%`.
+  - `SmallViT` (2.28M params): VAL F1 = `74.56%`, TEST Acc = `67.80%`, TEST F1 = `68.33%`.
+- **Step 2 — Five Optimisers & From-Scratch `AdamW` (`table_2_2_optimisers.csv`, `src/custom_adamw.py`):**
+  - Best setting: **`Adam` (`lr=0.001`, `wd=0.0`)** on `SmallResNet` — 3-seed VAL Acc = `89.86% ± 0.48%`, VAL F1 = `89.68% ± 0.50%`, single held-out **TEST Acc = `87.40%`**, **TEST F1 = `87.44%`**.
+  - From-scratch `CustomAdamW` verified against `torch.optim.AdamW` over 60 float64 steps (`max |Δw| < 1e-12`).
+- **Steps 3 & 4 — Plain AE vs. AE + Discriminator (`table_2_3_generation.csv`):**
+  - **Plain AE (`ae_run3_lat256`, selected for Step 5 by lower FID):** Class-Cond FID = `234.57`, Global FID = `241.10`, N(0,I) FID = `375.93`, Classifier Agreement = `29.62%`, VAL MSE = `0.009276`.
+  - **AE + Discriminator (`m2_s4_aedisc_stable`):** Class-Cond FID = `240.02`, Global FID = `247.43`, Classifier Agreement = `34.84%` (+5.22%), VAL MSE = `0.013043` (+40.6% pixel-MSE vs. sharpness trade-off). Failed early-dominance run documented in `m2_s4_aedisc_fail_dom.json`.
+- **Step 5 — Usefulness of Generated Images at 10% Labels (`table_2_4_usefulness.csv`, 3 seeds):**
+  - **Ratio 0 (1,128 Real Only):** VAL F1 = `65.16% ± 0.98%`, TEST F1 = `61.92% ± 2.84%`.
+  - **Ratio 1 (1,128 Real + 1,128 Plain AE Gen):** VAL F1 = `65.84% ± 0.92%`, TEST F1 = `62.40% ± 0.71%` (**Statistical tie** in mean, with 4× lower TEST seed variance).
+
+### Milestone 2 Files
+- **Models & Scripts:** `src/m2_models.py`, `src/train_m2_cls.py`, `src/summarize_m2_s1.py`, `src/custom_adamw.py`, `src/summarize_m2_s2.py`, `src/m2_generate_ae.py`, `src/train_m2_aedisc.py`, `src/eval_m2_s4.py`, `src/m2_step5_usefulness.py`, `src/finalize_m2_cpu.py`.
+- **Tables:** `results/table_2_1_classifiers.csv`, `results/table_2_2_optimisers.csv`, `results/table_2_3_generation.csv`, `results/table_2_4_usefulness.csv`.
+- **Figures:** `results/figures/m2_fig1a_cls_curves.png` through `results/figures/m2_fig8_usefulness.png`.
